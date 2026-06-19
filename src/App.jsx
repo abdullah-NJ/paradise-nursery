@@ -1,17 +1,27 @@
-import { BrowserRouter, Routes, Route } from "react-router-dom";
-import AboutUs from "./components/AboutUs";
+import { useState } from "react";
 import ProductList from "./components/ProductList";
-import CartItem from "./components/CartItem";
 
 function App() {
+  const [showProducts, setShowProducts] = useState(false);
+
   return (
-    <BrowserRouter>
-      <Routes>
-        <Route path="/" element={<AboutUs />} />
-        <Route path="/plants" element={<ProductList />} />
-        <Route path="/cart" element={<CartItem />} />
-      </Routes>
-    </BrowserRouter>
+    <div>
+      {!showProducts ? (
+        <div className="landing-page">
+          <h1>Welcome to Paradise Nursery</h1>
+
+          <p>
+            We provide high-quality indoor and outdoor plants to make your home greener and healthier.
+          </p>
+
+          <button onClick={() => setShowProducts(true)}>
+            Get Started
+          </button>
+        </div>
+      ) : (
+        <ProductList />
+      )}
+    </div>
   );
 }
 

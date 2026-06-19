@@ -1,58 +1,44 @@
-import Navbar from "./Navbar";
-import { useDispatch } from "react-redux";
-import { addToCart } from "../redux/CartSlice";
-import { useState } from "react";
+import { useDispatch, useSelector } from "react-redux";
+import { addItem } from "../redux/CartSlice";
+import { Link } from "react-router-dom";
 
-const categories = {
-  Indoor: [
-    { id: 1, name: "Snake Plant", price: 20 },
-    { id: 2, name: "Aloe Vera", price: 15 },
-  ],
-  Flowering: [
-    { id: 3, name: "Peace Lily", price: 25 },
-    { id: 4, name: "Orchid", price: 30 },
-  ],
-  Succulent: [
-    { id: 5, name: "Cactus", price: 10 },
-    { id: 6, name: "Jade Plant", price: 18 },
-  ],
-};
+const plants = [
+  { id: 1, name: "Snake Plant", price: 20, img: "https://source.unsplash.com/200x200/?plant" },
+  { id: 2, name: "Aloe Vera", price: 15, img: "https://source.unsplash.com/200x200/?aloe" },
+  { id: 3, name: "Peace Lily", price: 25, img: "https://source.unsplash.com/200x200/?flower" },
+  { id: 4, name: "Orchid", price: 30, img: "https://source.unsplash.com/200x200/?orchid" },
+  { id: 5, name: "Cactus", price: 10, img: "https://source.unsplash.com/200x200/?cactus" },
+  { id: 6, name: "Jade Plant", price: 18, img: "https://source.unsplash.com/200x200/?succulent" },
+];
 
 function ProductList() {
   const dispatch = useDispatch();
-  const [added, setAdded] = useState([]);
+  const cart = useSelector(state => state.cart.cartItems);
 
-  const handleAdd = (plant) => {
-    dispatch(addToCart(plant));
-    setAdded([...added, plant.id]);
-  };
+  const totalItems = cart.reduce((a, b) => a + b.quantity, 0);
 
   return (
-    <>
-      <Navbar />
+    <div>
+      <nav>
+        <Link to="/">Home</Link>{" "}
+        <Link to="/plants">Plants</Link>{" "}
+        <Link to="/cart">Cart ({totalItems})</Link>
+      </nav>
 
-      <h1>Plants Collection</h1>
+      <h1>Plants</h1>
 
-      {Object.keys(categories).map((category) => (
-        <div key={category}>
-          <h2>{category}</h2>
+      {plants.map(p => (
+        <div key={p.id}>
+          <img src={p.img} width="80" />
+          <h3>{p.name}</h3>
+          <p>${p.price}</p>
 
-          {categories[category].map((plant) => (
-            <div key={plant.id} className="product-card">
-              <h3>{plant.name}</h3>
-              <p>Price: ${plant.price}</p>
-
-              <button
-                onClick={() => handleAdd(plant)}
-                disabled={added.includes(plant.id)}
-              >
-                {added.includes(plant.id) ? "Added" : "Add to Cart"}
-              </button>
-            </div>
-          ))}
+          <button onClick={() => dispatch(addItem(p))}>
+            Add to Cart
+          </button>
         </div>
       ))}
-    </>
+    </div>
   );
 }
 

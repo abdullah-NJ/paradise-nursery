@@ -1,44 +1,33 @@
-import Navbar from "./Navbar";
 import { useDispatch, useSelector } from "react-redux";
-import {
-  increaseQuantity,
-  decreaseQuantity,
-  removeItem,
-} from "../redux/CartSlice";
+import { updateQuantity, removeItem } from "../redux/CartSlice";
 import { Link } from "react-router-dom";
 
 function CartItem() {
-  const cartItems = useSelector((state) => state.cart.cartItems);
+  const cart = useSelector(state => state.cart.cartItems);
   const dispatch = useDispatch();
 
-  const totalCost = cartItems.reduce(
-    (sum, item) => sum + item.price * item.quantity,
-    0
-  );
+  const total = cart.reduce((a, b) => a + b.price * b.quantity, 0);
 
   return (
-    <>
-      <Navbar />
+    <div>
+      <h1>Cart</h1>
+      <h2>Total: ${total}</h2>
 
-      <h1>Shopping Cart</h1>
-
-      <h2>Total Cost: ${totalCost}</h2>
-
-      {cartItems.map((item) => (
-        <div key={item.id} className="cart-item">
+      {cart.map(item => (
+        <div key={item.id}>
           <h3>{item.name}</h3>
-          <p>Unit Price: ${item.price}</p>
+          <p>${item.price}</p>
           <p>Total: ${item.price * item.quantity}</p>
 
-          <button onClick={() => dispatch(increaseQuantity(item.id))}>
-            +
-          </button>
+          <button onClick={() =>
+            dispatch(updateQuantity({ id: item.id, type: "increase" }))
+          }>+</button>
 
-          <span> {item.quantity} </span>
+          <span>{item.quantity}</span>
 
-          <button onClick={() => dispatch(decreaseQuantity(item.id))}>
-            -
-          </button>
+          <button onClick={() =>
+            dispatch(updateQuantity({ id: item.id, type: "decrease" }))
+          }>-</button>
 
           <button onClick={() => dispatch(removeItem(item.id))}>
             Delete
@@ -53,7 +42,7 @@ function CartItem() {
       <Link to="/plants">
         <button>Continue Shopping</button>
       </Link>
-    </>
+    </div>
   );
 }
 
