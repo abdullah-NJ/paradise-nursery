@@ -11,7 +11,8 @@ function App() {
           <h1>Welcome to Paradise Nursery</h1>
 
           <p>
-            We provide high-quality indoor and outdoor plants to make your home greener and healthier.
+            Welcome to Paradise Nursery, your trusted online plant store for
+            indoor and outdoor greenery.
           </p>
 
           <button onClick={() => setShowProducts(true)}>
