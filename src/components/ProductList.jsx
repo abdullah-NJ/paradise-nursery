@@ -3,14 +3,20 @@ import { useDispatch } from "react-redux";
 import { addToCart } from "../redux/CartSlice";
 import { useState } from "react";
 
-const plants = [
-  { id: 1, name: "Snake Plant", price: 20, image: "🌿", category: "Indoor" },
-  { id: 2, name: "Aloe Vera", price: 15, image: "🪴", category: "Indoor" },
-  { id: 3, name: "Peace Lily", price: 25, image: "🌸", category: "Flowering" },
-  { id: 4, name: "Orchid", price: 30, image: "🌺", category: "Flowering" },
-  { id: 5, name: "Cactus", price: 10, image: "🌵", category: "Succulent" },
-  { id: 6, name: "Jade Plant", price: 18, image: "🍀", category: "Succulent" },
-];
+const categories = {
+  Indoor: [
+    { id: 1, name: "Snake Plant", price: 20 },
+    { id: 2, name: "Aloe Vera", price: 15 },
+  ],
+  Flowering: [
+    { id: 3, name: "Peace Lily", price: 25 },
+    { id: 4, name: "Orchid", price: 30 },
+  ],
+  Succulent: [
+    { id: 5, name: "Cactus", price: 10 },
+    { id: 6, name: "Jade Plant", price: 18 },
+  ],
+};
 
 function ProductList() {
   const dispatch = useDispatch();
@@ -24,21 +30,26 @@ function ProductList() {
   return (
     <>
       <Navbar />
-      <h1>Plants</h1>
 
-      {plants.map((plant) => (
-        <div key={plant.id}>
-          <h2>{plant.image}</h2>
-          <h3>{plant.name}</h3>
-          <p>Category: {plant.category}</p>
-          <p>${plant.price}</p>
+      <h1>Plants Collection</h1>
 
-          <button
-            disabled={added.includes(plant.id)}
-            onClick={() => handleAdd(plant)}
-          >
-            {added.includes(plant.id) ? "Added" : "Add to Cart"}
-          </button>
+      {Object.keys(categories).map((category) => (
+        <div key={category}>
+          <h2>{category}</h2>
+
+          {categories[category].map((plant) => (
+            <div key={plant.id} className="product-card">
+              <h3>{plant.name}</h3>
+              <p>Price: ${plant.price}</p>
+
+              <button
+                onClick={() => handleAdd(plant)}
+                disabled={added.includes(plant.id)}
+              >
+                {added.includes(plant.id) ? "Added" : "Add to Cart"}
+              </button>
+            </div>
+          ))}
         </div>
       ))}
     </>

@@ -2,11 +2,18 @@ import { Link } from "react-router-dom";
 
 function AboutUs() {
   return (
-    <div className="landing-page">
+    <div className="about-us-container landing-page">
       <h1>Paradise Nursery</h1>
+
       <p>
-        Welcome to Paradise Nursery. We provide beautiful houseplants that make
-        your home greener and healthier.
+        Welcome to Paradise Nursery. We are an online plant shop dedicated to
+        bringing nature into your home with high-quality indoor and outdoor plants.
+      </p>
+
+      <p>
+        Our mission is to promote greener living by offering affordable,
+        healthy, and beautiful plants that improve air quality and enhance
+        your environment.
       </p>
 
       <Link to="/plants">
